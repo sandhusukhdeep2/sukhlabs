@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SukhLabs — AI Agent Automation for Businesses · Wagga Wagga, NSW · Australia-wide</title>
+<meta name="description" content="SukhLabs builds working AI agents for real businesses — invoicing, dispatch, paperwork and back-office automation with human approval gates, audit trails and eval-gated shipping. Wagga Wagga based, Australia-wide.">
+<link rel="canonical" href="https://sandhusukhdeep2.github.io/sukhlabs/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230012d6'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23fff'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sandhusukhdeep2.github.io/sukhlabs/">
+<meta property="og:title" content="SukhLabs — AI agents that prove their work">
+<meta property="og:description" content="Automation for real businesses: invoicing, dispatch and paperwork agents with approval gates, audit trails and tests. Wagga Wagga · Australia-wide.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0012d6">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"SukhLabs","description":"AI agent engineering and automation studio. Invoicing, dispatch and paperwork agents for businesses — approval gates, audit trails, eval-gated shipping.","areaServed":"AU","founder":{"@type":"Person","name":"Sukhdeep Singh Sandhu","sameAs":"https://sandhusukhdeep2.github.io/portfolio/"},"address":{"@type":"PostalAddress","addressLocality":"Wagga Wagga","addressRegion":"NSW","addressCountry":"AU"},"email":"sandhusukhdeep2@gmail.com"}
+</script>
+<style>
+  :root{
+    --blue:#0012d6;--blue-deep:#000ea6;--ink:#0b0d12;--gray:#3d4455;--gray-soft:#5b6377;
+    --off:#f4f5f9;--line:#d9dbe4;--black:#06060a;--gray-dark:#7d8394;--pale:#a8b4ff;
+    --font:'Hanken Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+  .wrap{max-width:1220px;margin:0 auto;padding:0 28px}
+  .mono{font-family:var(--mono)}
+  .skip{position:absolute;left:16px;top:-60px;z-index:300;background:var(--blue);color:#fff;font-weight:700;padding:10px 18px;border-radius:12px;transition:top .2s}
+  .skip:focus{top:16px}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+  body.lock{overflow:hidden}
+
+  /* ---------- nav ---------- */
+  nav{position:fixed;top:0;left:0;right:0;z-index:120;padding:26px 0;color:#fff;background-color:rgba(255,255,255,0);transition:color .3s ease}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:17px;letter-spacing:.02em}
+  .brand .sq{width:14px;height:14px;background:#fff;border-radius:3px;transition:transform .5s cubic-bezier(.2,.8,.2,1),background-color .3s}
+  .brand:hover .sq{transform:rotate(135deg)}
+  .menu-btn{font-size:16px;font-weight:600;background:none;border:none;color:#fff;cursor:pointer;padding:8px 4px;font-family:var(--font);transition:color .3s}
+  .menu-btn::after{content:'';display:block;height:2px;background:#fff;margin-top:4px;transition:width .3s,background-color .3s}
+  .menu-btn:hover::after{width:0}
+  @media(max-width:640px){nav{padding:18px 0}.brand{font-size:15px}}
+  nav::before{content:'';position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(11,13,18,.1);opacity:0;transition:opacity .3s ease}
+  nav.scrolled{color:var(--ink)}
+  nav.scrolled .menu-btn{color:var(--ink)}
+  nav.scrolled::before{opacity:1}
+  nav.scrolled .brand .sq{background:var(--blue)}
+  nav.scrolled .menu-btn::after{background:var(--blue)}
+  nav.menuOn{color:#fff;background-color:transparent}
+  nav.menuOn .menu-btn{color:#fff}
+  nav.menuOn::before{opacity:0}
+  nav.menuOn .brand .sq{background:#fff}
+  nav.menuOn .menu-btn::after{background:#fff}
+
+  /* full-screen menu overlay */
+  .menu{position:fixed;inset:0;z-index:110;background:var(--blue);display:flex;flex-direction:column;justify-content:center;padding:90px 28px 40px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+  .menu.open{opacity:1;visibility:visible}
+  .menu-links{list-style:none}
+  .menu-links li{overflow:hidden}
+  .menu-links a{display:block;font-size:clamp(34px,6vw,64px);font-weight:600;line-height:1.15;color:#fff;letter-spacing:-.01em;padding:.05em 0;transform:translateY(110%);transition:color .2s}
+  .menu-links a .n{font-family:var(--mono);font-size:.32em;font-weight:500;vertical-align:super;margin-right:14px;color:rgba(255,255,255,.6)}
+  .menu.open .menu-links a{animation:menuUp .7s cubic-bezier(.16,.8,.24,1) both}
+  .menu.open .menu-links li:nth-child(2) a{animation-delay:.08s}
+  .menu.open .menu-links li:nth-child(3) a{animation-delay:.16s}
+  .menu.open .menu-links li:nth-child(4) a{animation-delay:.24s}
+  .menu.open .menu-links li:nth-child(5) a{animation-delay:.32s}
+  @keyframes menuUp{from{transform:translateY(110%)}to{transform:translateY(0)}}
+  .menu-links a:hover{color:var(--pale)}
+  .menu-foot{margin-top:56px;display:flex;gap:26px;flex-wrap:wrap;font-family:var(--mono);font-size:13px;color:rgba(255,255,255,.7)}
+  .menu-foot a{border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:2px}
+  .menu-foot a:hover{color:#fff}
+
+  /* ---------- hero ---------- */
+  header{padding-top:130px;background:var(--blue);color:#fff;position:relative;overflow:hidden}
+  .hero-wrap{position:relative;z-index:3;display:flex;flex-direction:column;min-height:calc(100vh - 170px)}
+  .hero-top{padding-bottom:26px}
+  .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:rgba(255,255,255,.72);margin-bottom:22px}
+  h1{font-weight:400;font-size:clamp(40px,7vw,92px);line-height:1.16;letter-spacing:-.025em}
+  h1 .pale{color:var(--pale)}
+  .hero-bottom{display:flex;flex-direction:column;gap:22px;padding:40px 0 70px;position:relative;z-index:3}
+  .avail{align-self:flex-start;background:#fff;color:var(--ink);border-radius:14px;padding:14px 20px;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;max-width:560px}
+  .avail .dot{width:9px;height:9px;border-radius:50%;background:#1d9e5f;flex:none;animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(29,158,95,.45)}50%{box-shadow:0 0 0 7px rgba(29,158,95,0)}}
+  .hero-copy{max-width:520px;font-size:17px;color:rgba(255,255,255,.88)}
+  .hero-copy b{color:#fff;font-weight:600}
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;border-radius:14px;padding:16px 26px;font-weight:600;font-size:15px;transition:transform .3s cubic-bezier(.2,.8,.2,1),background-color .3s}
+  .btn:hover{transform:translateY(-3px)}
+  .btn-white{background:#fff;color:var(--ink)}
+  .btn-white:hover{background:#eef0ff}
+  .btn-out{border:1.5px solid rgba(255,255,255,.4);color:#fff}
+  .btn-out:hover{background:rgba(255,255,255,.1)}
+  .btn .ar{font-family:var(--mono);transition:transform .3s}
+  .btn:hover .ar{transform:translateX(4px)}
+  .orb-big{position:absolute;width:min(52vw,700px);aspect-ratio:1;border-radius:50%;background:#fff;bottom:min(-16vw,-160px);right:-8%;z-index:1;will-change:transform}
+  .orb-line{position:absolute;width:min(34vw,460px);aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.22);top:-15%;right:22%;z-index:1}
+  @media(max-width:820px){
+    header{padding-top:130px}
+    .hero-wrap{min-height:0}
+    .hero-bottom{padding-bottom:60px}
+    .orb-big{width:150vw;bottom:-46vw;right:-25vw}
+  }
+
+  /* ---------- stats ---------- */
+  .stats{background:var(--black);color:#fff;padding:44px 0}
+  .stats-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .stat .num{font-size:clamp(30px,3.6vw,46px);font-weight:700;letter-spacing:-.02em}
+  .stat .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gray-dark);margin-top:6px;line-height:1.5}
+  .stats-inner .reveal:nth-child(2){transition-delay:.1s}
+  .stats-inner .reveal:nth-child(3){transition-delay:.2s}
+  .stats-inner .reveal:nth-child(4){transition-delay:.3s}
+  @media(max-width:820px){.stats-inner{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- services (black rows) ---------- */
+  section{padding:110px 0;position:relative}
+  @media(max-width:760px){section{padding:76px 0}}
+  section>.wrap{position:relative;z-index:1}
+  .srv{background:var(--black);color:#fff}
+  .sec-head{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:var(--gray-dark);margin-bottom:26px}
+  .sec-head .sq{width:12px;height:12px;background:#fff}
+  .srv h2,.sec-h2{font-weight:400;font-size:clamp(32px,5vw,64px);letter-spacing:-.02em;line-height:1.15;max-width:820px}
+  .srv .lead{color:var(--gray-dark);max-width:640px;margin-top:16px}
+  .srv-list{margin-top:56px;border-top:1px solid rgba(255,255,255,.14)}
+  .srv-row{position:relative;display:block;padding:34px 0;border-bottom:1px solid rgba(255,255,255,.14);overflow:hidden}
+  .srv-row .glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(0,18,214,.35),transparent 65%);pointer-events:none;opacity:0;transition:opacity .4s;transform:translate(-50%,-50%)}
+  .srv-row:hover .glow{opacity:1}
+  .srv-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:relative}
+  .srv-row h3{font-weight:600;font-size:clamp(26px,3.4vw,44px);letter-spacing:-.02em;color:var(--gray-dark);transition:color .3s}
+  .srv-row:hover h3{color:#fff}
+  .badge{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;background:var(--blue);color:#fff;padding:6px 12px;border-radius:8px;white-space:nowrap}
+  .srv-row p{color:var(--gray-dark);max-width:680px;margin-top:12px;position:relative;transition:color .3s}
+  .srv-row:hover p{color:#c3c9d6}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;position:relative}
+  .tag{font-family:var(--mono);font-size:11px;color:var(--gray-dark);border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:5px 10px;transition:border-color .3s,color .3s}
+  .srv-row:hover .tag{border-color:rgba(255,255,255,.4);color:#e8ebf2}
+  .go{position:absolute;right:0;top:38px;font-family:var(--mono);font-size:13px;color:#fff;opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .3s}
+  .srv-row:hover .go{opacity:1;transform:none}
+  @media(max-width:820px){.go{position:static;opacity:1;transform:none;display:inline-block;margin-top:14px}}
+  .srv-list .reveal:nth-child(2){transition-delay:.08s}
+  .srv-list .reveal:nth-child(3){transition-delay:.16s}
+  .srv-list .reveal:nth-child(4){transition-delay:.24s}
+  .srv-list .reveal:nth-child(5){transition-delay:.32s}
+
+  /* dot divider */
+  .dots{background:var(--black);padding:60px 0 0;overflow:hidden}
+  .dots i{display:block;height:34px;background-image:radial-gradient(circle,#fff var(--r),transparent calc(var(--r) + .5px));background-repeat:repeat-x;background-position:center}
+  .dots i:nth-child(1){--r:1.5px;background-size:30px 34px}
+  .dots i:nth-child(2){--r:3px;background-size:32px 34px}
+  .dots i:nth-child(3){--r:5.5px;background-size:34px 34px}
+  .dots i:nth-child(4){--r:8.5px;background-size:36px 34px}
+  .dots i:nth-child(5){--r:12px;background-size:38px 34px}
+  .dots i:nth-child(6){--r:15.5px;background-size:40px 34px}
+
+  /* ---------- rules ---------- */
+  .rules{background:#fff}
+  .rules h2{color:var(--ink)}
+  .rules .lead{color:var(--gray-soft)}
+  .rule-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+  .rule{border:1px solid var(--line);border-radius:20px;padding:26px;background:#fff;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s}
+  .rule:hover{transform:translateY(-6px);border-color:var(--blue);box-shadow:0 24px 50px -24px rgba(0,18,214,.25)}
+  .rule .k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--blue);margin-bottom:12px}
+  .rule h3{font-size:19px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
+  .rule p{font-size:14px;color:var(--gray)}
+  .rule-grid .reveal:nth-child(2){transition-delay:.08s}
+  .rule-grid .reveal:nth-child(3){transition-delay:.16s}
+  .rule-grid .reveal:nth-child(4){transition-delay:.24s}
+  .rule-grid .reveal:nth-child(5){transition-delay:.32s}
+  .rule-grid .reveal:nth-child(6){transition-delay:.4s}
+  @media(max-width:820px){.rule-grid{grid-template-columns:1fr}}
+
+  /* ---------- process ---------- */
+  .proc{background:var(--off)}
+  .proc h2{color:var(--ink)}
+  .proc .lead{color:var(--gray-soft)}
+  .steps{margin-top:52px}
+  .step{display:grid;grid-template-columns:150px 1fr;gap:26px;padding:26px 0;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:none}
+  .step .no{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--blue)}
+  .step .no span{display:block;color:var(--gray-soft);font-weight:400;margin-top:6px;font-size:11px}
+  .step h3{font-size:21px;font-weight:700;letter-spacing:-.01em}
+  .step p{font-size:14px;color:var(--gray);max-width:640px;margin-top:6px}
+  .tl .reveal:nth-child(2){transition-delay:.08s}
+  .tl .reveal:nth-child(3){transition-delay:.16s}
+  .tl .reveal:nth-child(4){transition-delay:.24s}
+  .tl .reveal:nth-child(5){transition-delay:.32s}
+  @media(max-width:760px){.step{grid-template-columns:1fr;gap:8px}}
+
+  /* ---------- industries ---------- */
+  .inds{background:#fff}
+  .ind-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:52px}
+  .ind{border-radius:20px;padding:28px;background:var(--off);transition:transform .35s cubic-bezier(.2,.8,.2,1),background-color .3s,color .3s}
+  .ind:hover{background:var(--blue);color:#fff;transform:translateY(-6px)}
+  .ind .k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--blue);margin-bottom:12px;transition:color .3s}
+  .ind:hover .k{color:var(--pale)}
+  .ind h3{font-size:20px;font-weight:700;margin-bottom:8px}
+  .ind p{font-size:14px;color:var(--gray);transition:color .3s}
+  .ind:hover p{color:rgba(255,255,255,.85)}
+  .ind-grid .reveal:nth-child(2){transition-delay:.1s}
+  .ind-grid .reveal:nth-child(3){transition-delay:.2s}
+  .ind-grid .reveal:nth-child(4){transition-delay:.3s}
+  @media(max-width:760px){.ind-grid{grid-template-columns:1fr}}
+
+  /* ---------- studio / founder ---------- */
+  .studio{background:var(--blue);color:#fff}
+  .studio h2{color:#fff}
+  .studio .sec-head{color:rgba(255,255,255,.72)}
+  .studio .lead{color:rgba(255,255,255,.8)}
+  .studio-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;margin-top:52px}
+  .f-card{background:#fff;color:var(--ink);border-radius:20px;padding:32px}
+  .f-card p{font-size:15px;color:var(--gray);margin-bottom:14px}
+  .f-card p b{color:var(--ink);font-weight:600}
+  .f-sig{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+  .f-sig img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:35% 25%;display:block}
+  .f-sig .nm{font-weight:700;font-size:15px}
+  .f-sig .loc{font-family:var(--mono);font-size:11px;color:var(--gray-soft);letter-spacing:.06em}
+  .f-quote{background:var(--black);border-radius:20px;padding:36px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;transition:transform .4s ease}
+  .f-quote::before{content:'';position:absolute;width:340px;height:600px;background:linear-gradient(180deg,rgba(0,18,214,.55),transparent);top:-200px;left:35%;transform:rotate(18deg);animation:sweep 7s ease-in-out infinite;pointer-events:none}
+  @keyframes sweep{0%,100%{transform:rotate(18deg) translateX(-120px)}50%{transform:rotate(18deg) translateX(120px)}}
+  .f-quote blockquote{position:relative;font-size:clamp(20px,2.4vw,28px);font-weight:500;line-height:1.35;color:#fff}
+  .f-quote blockquote em{font-style:normal;color:var(--pale)}
+  .f-quote .src{position:relative;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--gray-dark);margin-top:22px}
+  @media(max-width:820px){.studio-grid{grid-template-columns:1fr}}
+  .studio-grid .reveal:nth-child(2){transition-delay:.15s}
+
+  /* ---------- contact ---------- */
+  .contact{background:#fff;text-align:center}
+  .contact h2{font-weight:400;font-size:clamp(34px,5vw,64px);letter-spacing:-.02em;color:var(--blue);max-width:840px;margin:0 auto}
+  .contact .lead{color:var(--gray-soft);max-width:620px;margin:18px auto 34px}
+  .btn-blue{background:var(--blue);color:#fff}
+  .btn-blue:hover{background:var(--blue-deep)}
+  .btn-dark{background:var(--black);color:#fff}
+  .contact .btn-row{justify-content:center}
+  .contact .mono{margin-top:26px;font-size:12px;letter-spacing:.08em;color:var(--gray-soft)}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--blue);color:#fff;padding:70px 0 0;position:relative;overflow:hidden}
+  .foot-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+  .foot-col h3{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.12em;color:rgba(255,255,255,.7);margin-bottom:18px;text-transform:uppercase}
+  .foot-col a,.foot-col span{display:block;font-size:15px;color:#fff;padding:6px 0;opacity:.88}
+  .foot-col a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+  .foot-word{font-size:clamp(30px,10.8vw,170px);font-weight:700;letter-spacing:-.03em;line-height:.85;color:#fff;margin-bottom:-.14em;white-space:nowrap}
+  .foot-bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px 0;border-top:1px solid rgba(255,255,255,.25);font-size:13px;color:rgba(255,255,255,.75);position:relative;z-index:1;background:var(--blue)}
+  @media(max-width:760px){.foot-cols{grid-template-columns:repeat(2,1fr)}}
+
+  /* scroll-driven growth orbs */
+  .grow{position:absolute;border-radius:50%;pointer-events:none;z-index:3;transform:scale(.18)}
+  .grow.back{z-index:0}
+  #services,#rules,#proc,#inds,#studio,#contact{overflow:hidden}
+  .grow-blue{background:var(--blue)}
+  .grow-white{background:#fff}
+  .grow-black{background:var(--black)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.6,.2,1),transform .7s cubic-bezier(.2,.6,.2,1)}
+  .reveal.visible{opacity:1;transform:none}
+
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+    *{animation:none!important;transition:none!important}
+    .menu-links a{transform:none}
+    .grow{transform:scale(.9)}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="SukhLabs home"><span class="sq" aria-hidden="true"></span>SUKHLABS</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</nav>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <ul class="menu-links">
+    <li><a href="#services"><span class="n">01</span>What we build</a></li>
+    <li><a href="#rules"><span class="n">02</span>How we work</a></li>
+    <li><a href="#proc"><span class="n">03</span>Process</a></li>
+    <li><a href="#inds"><span class="n">04</span>Who it's for</a></li>
+    <li><a href="#contact"><span class="n">05</span>Get in touch</a></li>
+  </ul>
+  <div class="menu-foot">
+    <a href="mailto:sandhusukhdeep2@gmail.com">sandhusukhdeep2@gmail.com</a>
+    <a href="https://sandhusukhdeep2.github.io/portfolio/" target="_blank" rel="noopener">Founder's portfolio ↗</a>
+    <a href="https://www.linkedin.com/in/sukhdeep-singh-sandhu2/" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </div>
+</div>
+
+<header id="top">
+  <div class="orb-line" aria-hidden="true"></div>
+  <div class="orb-big" aria-hidden="true"></div>
+  <div class="wrap hero-wrap">
+    <div class="hero-top">
+      <div class="eyebrow">/ AI AGENT STUDIO · WAGGA WAGGA NSW · AUSTRALIA-WIDE</div>
+      <h1>AI agents for real businesses.<br>Invoicing · dispatch · paperwork.<br><span class="pale">Automation that proves its work.</span></h1>
+    </div>
+    <div class="hero-bottom">
+      <div class="avail"><span class="dot"></span>NOW TAKING PILOT PROJECTS · FIXED-PRICE STAGES · REMOTE OR ON-SITE IN REGIONAL NSW</div>
+      <p class="hero-copy">We build working agents that read your emails, check the numbers, prepare the documents — and send <b>only what your team has approved</b>. Deterministic code chairs every run; the AI never chairs itself.</p>
+      <div class="btn-row">
+        <a class="btn btn-white" href="#services"><span class="ar">↓</span> What we build</a>
+        <a class="btn btn-out" href="mailto:sandhusukhdeep2@gmail.com"><span class="ar">→</span> Book a discovery call</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap stats-inner">
+    <div class="stat reveal"><div class="num" data-count="5">5</div><div class="lbl">PRODUCTS SHIPPED BY THE FOUNDER</div></div>
+    <div class="stat reveal"><div class="num" data-count="5987">5,987</div><div class="lbl">TESTS ACROSS SHIPPED CODE</div></div>
+    <div class="stat reveal"><div class="num" data-count="2400" data-suffix="+">2,400+</div><div class="lbl">COMMERCIAL SOFTWARE SALES</div></div>
+    <div class="stat reveal"><div class="num" data-count="0">0</div><div class="lbl">BLIND SENDS — EVERYTHING NEEDS YOUR YES</div></div>
+  </div>
+</div>
+
+<section id="services" class="srv">
+  <div class="grow grow-white" data-grow="1" style="width:min(16vw,220px);aspect-ratio:1;top:-80px;right:-60px" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sq"></span>WHAT WE BUILD</div>
+    <h2 class="reveal">Agents that take the busywork — not your control.</h2>
+    <p class="lead reveal">Each system ships with tests, an eval suite, a written runbook and a handover session. No black boxes. No lock-in.</p>
+    <div class="srv-list">
+      <div class="srv-row reveal">
+        <i class="glow" aria-hidden="true"></i>
+        <div class="srv-top"><h3>Invoicing &amp; back-office agent</h3><span class="badge">FLAGSHIP</span><span class="go">Talk about it →</span></div>
+        <p>Drivers and clients email in; the agent reads, validates numbers against your own rates and rules, asks a named human to approve — then produces invoices, pay documents and a weekly record you can replay.</p>
+        <div class="tags"><span class="tag">Email intake</span><span class="tag">Money checks</span><span class="tag">Approval gate</span><span class="tag">PDF documents</span><span class="tag">SQLite/Postgres</span></div>
+      </div>
+      <div class="srv-row reveal">
+        <i class="glow" aria-hidden="true"></i>
+        <div class="srv-top"><h3>Dispatch &amp; exceptions agent</h3><span class="badge">LOGISTICS</span><span class="go">Talk about it →</span></div>
+        <p>Job emails sorted and tracked; late pickups, breakdowns and no-shows caught and escalated with drafts ready for your approval. Your allocator stops playing email Tetris.</p>
+        <div class="tags"><span class="tag">Intake</span><span class="tag">Exceptions</span><span class="tag">Follow-ups</span><span class="tag">SMS/email drafts</span></div>
+      </div>
+      <div class="srv-row reveal">
+        <i class="glow" aria-hidden="true"></i>
+        <div class="srv-top"><h3>Documents &amp; knowledge agent</h3><span class="badge">RAG</span><span class="go">Talk about it →</span></div>
+        <p>Reads dockets, delivery papers and your own policy documents — answers questions and fills forms from your knowledge base, citing the page it learned it from. Regulator documents stay yours, versioned.</p>
+        <div class="tags"><span class="tag">Document reading</span><span class="tag">RAG + memory</span><span class="tag">Citations</span></div>
+      </div>
+      <div class="srv-row reveal">
+        <i class="glow" aria-hidden="true"></i>
+        <div class="srv-top"><h3>Automation infrastructure</h3><span class="badge">SHIPPING</span><span class="go">Talk about it →</span></div>
+        <p>From script to service: queues and workers, migrations, containers, logging, cost caps, cloud deployment — and glue into the tools you already run (email, spreadsheets, n8n, TMS exports).</p>
+        <div class="tags"><span class="tag">Docker</span><span class="tag">Queues</span><span class="tag">Postgres</span><span class="tag">CI</span><span class="tag">AWS/Azure</span><span class="tag">n8n</span></div>
+      </div>
+      <div class="srv-row reveal">
+        <i class="glow" aria-hidden="true"></i>
+        <div class="srv-top"><h3>Agent governance retrofit</h3><span class="badge">TRUST</span><span class="go">Talk about it →</span></div>
+        <p>Already using AI? We add the missing layers: approval gates, replayable audit ledgers, privacy floors that keep credential-bearing data local, and eval suites so upgrades don't silently break things.</p>
+        <div class="tags"><span class="tag">MCP</span><span class="tag">Audit ledgers</span><span class="tag">Local models</span><span class="tag">Evals</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<section id="rules" class="rules">
+  <div class="grow grow-blue back" data-grow="1" style="width:min(38vw,500px);aspect-ratio:1;bottom:-200px;left:-160px" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sq" style="background:var(--blue)"></span>HOW WE WORK</div>
+    <h2 class="reveal">Six rules. No exceptions.</h2>
+    <p class="lead reveal">These are not marketing lines — they are how every SukhLabs system is actually built.</p>
+    <div class="rule-grid">
+      <div class="rule reveal"><div class="k">RULE 01</div><h3>A human approves every send</h3><p>Invoices, pay slips, SMS, emails — nothing leaves the building without a named person saying yes. The agent drafts; you decide.</p></div>
+      <div class="rule reveal"><div class="k">RULE 02</div><h3>Code chairs the AI</h3><p>Deterministic logic decides what runs, in what order, with what permission. A model never orchestrates models.</p></div>
+      <div class="rule reveal"><div class="k">RULE 03</div><h3>Every run leaves a record</h3><p>A replayable, tamper-evident ledger of what the agent saw, calculated and proposed — ready for your accountant, your client or your regulator.</p></div>
+      <div class="rule reveal"><div class="k">RULE 04</div><h3>Tests that fail without the fix</h3><p>The money maths, the rules engine, the edge cases — covered by tests written to break if the logic changes. Shipping is eval-gated.</p></div>
+      <div class="rule reveal"><div class="k">RULE 05</div><h3>Local-first privacy floor</h3><p>Credential-bearing and personal text can stay on a local model on your own machine, even when the cloud model handles everything else.</p></div>
+      <div class="rule reveal"><div class="k">RULE 06</div><h3>Honest limits, in writing</h3><p>Every handover document lists what is tested, what isn't and what still needs a human. You will never discover the limits by accident.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="proc" class="proc">
+  <div class="grow grow-blue back" data-grow="1" style="width:min(32vw,420px);aspect-ratio:1;top:-140px;right:-120px" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sq" style="background:var(--blue)"></span>PROCESS</div>
+    <h2 class="reveal">From first call to handover in five steps.</h2>
+    <div class="steps tl">
+      <div class="step reveal"><div class="no">STEP 01<span>FREE · 30 MIN</span></div><div><h3>Discover</h3><p>A call with the person who does the work today. We map the real workflow — emails, spreadsheets, the five ways it goes wrong — and write it back to you.</p></div></div>
+      <div class="step reveal"><div class="no">STEP 02<span>FIXED PRICE</span></div><div><h3>Blueprint</h3><p>Written scope: what the agent does, what it never does, approval points, data flow, price and payment stages. No surprises clause.</p></div></div>
+      <div class="step reveal"><div class="no">STEP 03<span>WEEKLY DEMOS</span></div><div><h3>Build</h3><p>Built in the open — you see a working demo every week, not a progress report. Changes steer the build while it's cheap.</p></div></div>
+      <div class="step reveal"><div class="no">STEP 04<span>PROOF</span></div><div><h3>Prove</h3><p>Tests and eval runs shown, not asserted. Your own staff run the UAT checklist against real week data before anything touches production.</p></div></div>
+      <div class="step reveal"><div class="no">STEP 05<span>YOU OWN IT</span></div><div><h3>Ship &amp; handover</h3><p>Runbook, credentials, code and a recorded handover session. Support retainer optional — the system is yours even if you never call again.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="inds" class="inds">
+  <div class="grow grow-blue" data-grow="0.9" style="width:min(12vw,150px);aspect-ratio:1;top:60px;left:-50px" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sq" style="background:var(--blue)"></span>WHO IT'S FOR</div>
+    <h2 class="reveal">Transport first. Email-driven admin anywhere.</h2>
+    <div class="ind-grid">
+      <div class="ind reveal"><div class="k">SPECIALITY</div><h3>Transport &amp; logistics</h3><p>Parcel subcontractors and trucking companies: weekly invoicing from driver emails, dispatch intake, exception chasing and paperwork. Built by someone who grew up around the road — and lives on it.</p></div>
+      <div class="ind reveal"><div class="k">CLOSE NEXT</div><h3>Trades &amp; services</h3><p>Quotes, job scheduling replies, supplier orders and weekly billing — the same pattern as logistics: emails in, checks, approval, documents out.</p></div>
+      <div class="ind reveal"><div class="k">PRIVACY FLOOR</div><h3>Health &amp; aged-care admin</h3><p>Appointment coordination and document prep where personal data never leaves your own machine — local models handle sensitive text, cloud models handle the rest.</p></div>
+      <div class="ind reveal"><div class="k">ANY INDUSTRY</div><h3>Businesses drowning in email admin</h3><p>If your week runs on "reply-all + spreadsheet + someone's memory", that is exactly what these agents take over.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="studio" class="studio">
+  <div class="grow grow-white back" data-grow="1" style="width:min(30vw,400px);aspect-ratio:1;bottom:-140px;left:-110px" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sq"></span>THE STUDIO</div>
+    <h2 class="reveal">One engineer. Named. Reachable.</h2>
+    <p class="lead reveal">SukhLabs is not a sales team with subcontractors. The person on the call is the person who builds and ships your system.</p>
+    <div class="studio-grid">
+      <div class="f-card reveal">
+        <p><b>Sukhdeep Singh Sandhu</b> — applied AI engineer. Five products built end to end: an open-source macOS multi-agent platform with governance built in (SC Prism), an iOS app live on the App Store with a regulatory rules engine (Log Mc), and a 779-test Next.js platform.</p>
+        <p>Transport is not a target market picked from a slide — it's family ground. The first agent this studio builds is for a parcel-delivery business run by my brother. The fatigue rules in the App Store app are the ones heavy-vehicle drivers live by.</p>
+        <p><b>Wagga Wagga based, Australia-wide</b> — remote everywhere, on-site welcome in regional NSW.</p>
+        <div class="f-sig">
+          <img src="https://sandhusukhdeep2.github.io/portfolio/photo.jpg" alt="Portrait of Sukhdeep Singh Sandhu" width="48" height="48" loading="lazy">
+          <div><div class="nm">Sukhdeep Singh Sandhu</div><div class="loc">FOUNDER · WAGGA WAGGA · NSW</div></div>
+        </div>
+      </div>
+      <div class="f-quote reveal">
+        <blockquote>"Automation should be handed over, <em>not held hostage</em>. Every system ships with tests, docs and a runbook."</blockquote>
+        <div class="src">— THE SUKHLABS RULE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="grow grow-blue back" data-grow="1" style="width:min(46vw,600px);aspect-ratio:1;bottom:calc(min(46vw,600px)*-.85);left:50%;margin-left:calc(min(23vw,300px)*-1)" aria-hidden="true"></div>
+  <div class="wrap reveal">
+    <h2>Ready to hand off the paperwork?</h2>
+    <p class="lead">Tell us the job that eats your week. We'll show you what an agent does with it — on a free 30-minute call, with no slide deck.</p>
+    <div class="btn-row">
+      <a class="btn btn-blue" href="mailto:sandhusukhdeep2@gmail.com"><span class="ar">→</span> Book a discovery call</a>
+      <a class="btn btn-blue" href="https://sandhusukhdeep2.github.io/portfolio/" target="_blank" rel="noopener"><span class="ar">→</span> Founder's work</a>
+      <a class="btn btn-dark" href="https://www.linkedin.com/in/sukhdeep-singh-sandhu2/" target="_blank" rel="noopener"><span class="ar">→</span> LinkedIn</a>
+    </div>
+    <p class="mono">DISCOVERY CALL · FREE · 30 MIN · REMOTE OR ON-SITE IN REGIONAL NSW</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h3>What we build</h3>
+        <a href="#services">Invoicing agent</a>
+        <a href="#services">Dispatch agent</a>
+        <a href="#services">Knowledge agent</a>
+        <a href="#services">Infrastructure</a>
+      </div>
+      <div class="foot-col">
+        <h3>The studio</h3>
+        <a href="#studio">Founder</a>
+        <a href="https://sandhusukhdeep2.github.io/portfolio/" target="_blank" rel="noopener">Portfolio ↗</a>
+        <a href="https://sandhusukhdeep2.github.io/portfolio/Sukhdeep-Singh-Sandhu-Resume.pdf" target="_blank" rel="noopener">Résumé PDF ↗</a>
+        <a href="https://github.com/sandhusukhdeep2/sc-prism" target="_blank" rel="noopener">SC Prism ↗</a>
+      </div>
+      <div class="foot-col">
+        <h3>Get in touch</h3>
+        <a href="mailto:sandhusukhdeep2@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/sukhdeep-singh-sandhu2/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="#contact">Discovery call</a>
+      </div>
+      <div class="foot-col">
+        <h3>Working together</h3>
+        <span>Fixed-price stages</span>
+        <span>Weekly demos</span>
+        <span>Handover you own</span>
+        <span>Support retainer</span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap"><div class="foot-word reveal" aria-hidden="true">PROOF FIRST.</div></div>
+  <div class="foot-bar"><div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;width:100%"><span>© 2026 SukhLabs · Wagga Wagga, NSW · Australia-wide</span><span>Run by Sukhdeep Singh Sandhu · No analytics, no trackers.</span></div></div>
+</footer>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // menu overlay
+  const menu = document.getElementById('menu');
+  const menuBtn = document.getElementById('menuBtn');
+  const nav = document.querySelector('nav');
+  function setMenu(open){
+    menu.classList.toggle('open', open);
+    menu.setAttribute('aria-hidden', String(!open));
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.textContent = open ? 'Close' : 'Menu';
+    document.body.classList.toggle('lock', open);
+    nav.classList.toggle('menuOn', open);
+  }
+  menuBtn.addEventListener('click', ()=>setMenu(!menu.classList.contains('open')));
+  menu.addEventListener('click', (ev)=>{ if(ev.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', (ev)=>{ if(ev.key === 'Escape') setMenu(false); });
+
+  // nav readability — frosted light bar once past the hero
+  let navY = 0;
+  function measureNav(){ navY = document.querySelector('header').offsetHeight - 70; }
+  function navUpd(){ nav.classList.toggle('scrolled', scrollY > navY); }
+  measureNav(); navUpd();
+  let nRaf = null;
+  addEventListener('scroll', ()=>{ if(!nRaf) nRaf = requestAnimationFrame(()=>{ nRaf = null; navUpd(); }); }, {passive:true});
+  let nT = null;
+  addEventListener('resize', ()=>{ clearTimeout(nT); nT = setTimeout(()=>{ measureNav(); navUpd(); }, 150); }, {passive:true});
+  setTimeout(measureNav, 400);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(measureNav);
+
+  // scroll reveal
+  const io = new IntersectionObserver((es)=>{
+    for(const e of es){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } }
+  },{threshold:.12,rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // animated stat counters
+  function countUp(el){
+    const end = +el.dataset.count, suf = el.dataset.suffix || '';
+    if(reduce || end === 0){ el.textContent = end.toLocaleString('en-US') + suf; return; }
+    const t0 = performance.now(), dur = 1500;
+    const tick = (t)=>{
+      const p = Math.min(1,(t - t0) / dur);
+      const v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      el.textContent = v.toLocaleString('en-US') + suf;
+      if(p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  const cio = new IntersectionObserver((es)=>{
+    for(const e of es){ if(e.isIntersecting){ countUp(e.target); cio.unobserve(e.target); } }
+  },{threshold:.5});
+  document.querySelectorAll('.num[data-count]').forEach(el=>cio.observe(el));
+
+  // hero orb parallax
+  const orbBig = document.querySelector('.orb-big');
+  if(!reduce){
+    let pRaf = null;
+    const par = ()=>{ orbBig.style.transform = `translateY(${Math.min(scrollY * .18, 140)}px)`; };
+    addEventListener('scroll', ()=>{ if(!pRaf) pRaf = requestAnimationFrame(()=>{ pRaf = null; par(); }); }, {passive:true});
+  }
+
+  // scroll-driven growth orbs
+  const grows = [...document.querySelectorAll('.grow')];
+  let gCache = [];
+  function docTop(el){ let t = 0; while(el && el !== document.body){ t += el.offsetTop; el = el.offsetParent; } return t; }
+  function measureGrow(){ gCache = grows.map(el=>({el, top: docTop(el), h: el.offsetWidth})); }
+  function growUpd(){
+    const vb = scrollY + innerHeight;
+    for(const g of gCache){
+      const p = Math.min(1, Math.max(0, (vb - g.top) / (innerHeight + g.h)));
+      const e = 1 - Math.pow(1 - p, 2.4);
+      g.el.style.transform = `scale(${(0.18 + 0.82 * e).toFixed(3)})`;
+    }
+  }
+  if(!reduce){
+    measureGrow(); growUpd();
+    let gRaf = null;
+    addEventListener('scroll', ()=>{ if(!gRaf) gRaf = requestAnimationFrame(()=>{ gRaf = null; growUpd(); }); }, {passive:true});
+    let gt = null;
+    addEventListener('resize', ()=>{ clearTimeout(gt); gt = setTimeout(()=>{ measureGrow(); growUpd(); }, 150); }, {passive:true});
+    setTimeout(measureGrow, 400);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(measureGrow);
+  }
+
+  // quote card 3D tilt toward the pointer
+  const quote = document.querySelector('.f-quote');
+  if(!reduce && matchMedia('(pointer:fine)').matches){
+    quote.addEventListener('pointermove', (ev)=>{
+      const r = quote.getBoundingClientRect();
+      const dx = (ev.clientX - r.left) / r.width - .5, dy = (ev.clientY - r.top) / r.height - .5;
+      quote.style.transform = `perspective(800px) rotateX(${(dy * -5).toFixed(2)}deg) rotateY(${(dx * 7).toFixed(2)}deg)`;
+    });
+    quote.addEventListener('pointerleave', ()=>{ quote.style.transform = ''; });
+  }
+
+  // service-row spotlight that follows the pointer
+  document.querySelectorAll('.srv-row').forEach(row=>{
+    const glow = row.querySelector('.glow');
+    row.addEventListener('pointermove', (ev)=>{
+      const r = row.getBoundingClientRect();
+      glow.style.left = (ev.clientX - r.left) + 'px';
+      glow.style.top = (ev.clientY - r.top) + 'px';
+    });
+  });
+</script>
+</body>
+</html>
