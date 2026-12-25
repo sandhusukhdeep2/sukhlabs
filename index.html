@@ -119,9 +119,9 @@
   .stats-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
   .stat .num{font-size:clamp(30px,3.6vw,46px);font-weight:700;letter-spacing:-.02em}
   .stat .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gray-dark);margin-top:6px;line-height:1.5}
-  .stats-inner .reveal:nth-child(2){transition-delay:.1s}
-  .stats-inner .reveal:nth-child(3){transition-delay:.2s}
-  .stats-inner .reveal:nth-child(4){transition-delay:.3s}
+  .stats-inner .reveal:nth-child(2){transition-delay:.12s}
+  .stats-inner .reveal:nth-child(3){transition-delay:.24s}
+  .stats-inner .reveal:nth-child(4){transition-delay:.36s}
   @media(max-width:820px){.stats-inner{grid-template-columns:repeat(2,1fr)}}
 
   /* ---------- services (black rows) ---------- */
@@ -135,8 +135,8 @@
   .srv .lead{color:var(--gray-dark);max-width:640px;margin-top:16px}
   .srv-list{margin-top:56px;border-top:1px solid rgba(255,255,255,.14)}
   .srv-row{position:relative;display:block;padding:34px 0;border-bottom:1px solid rgba(255,255,255,.14);overflow:hidden}
-  .srv-row .glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(0,18,214,.35),transparent 65%);pointer-events:none;opacity:0;transition:opacity .6s ease;transform:translate(-50%,-50%)}
-  .srv-row:hover .glow{opacity:1}
+  .srv-row .glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(0,18,214,.35),transparent 65%);pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.75);transition:opacity .65s ease,transform .65s cubic-bezier(.22,.8,.2,1)}
+  .srv-row:hover .glow{opacity:1;transform:translate(-50%,-50%) scale(1)}
   .srv-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:relative}
   .srv-row h3{font-weight:600;font-size:clamp(26px,3.4vw,44px);letter-spacing:-.02em;color:var(--gray-dark);transition:color .45s ease}
   .srv-row:hover h3{color:#fff}
@@ -149,10 +149,10 @@
   .go{position:absolute;right:0;top:38px;font-family:var(--mono);font-size:13px;color:#fff;opacity:0;transform:translateX(-10px);transition:opacity .5s cubic-bezier(.16,.8,.24,1),transform .5s cubic-bezier(.16,.8,.24,1)}
   .srv-row:hover .go{opacity:1;transform:none}
   @media(max-width:820px){.go{position:static;opacity:1;transform:none;display:inline-block;margin-top:14px}}
-  .srv-list .reveal:nth-child(2){transition-delay:.08s}
-  .srv-list .reveal:nth-child(3){transition-delay:.16s}
-  .srv-list .reveal:nth-child(4){transition-delay:.24s}
-  .srv-list .reveal:nth-child(5){transition-delay:.32s}
+  .srv-list .reveal:nth-child(2){transition-delay:.14s}
+  .srv-list .reveal:nth-child(3){transition-delay:.28s}
+  .srv-list .reveal:nth-child(4){transition-delay:.42s}
+  .srv-list .reveal:nth-child(5){transition-delay:.56s}
 
   /* dot divider */
   .dots{background:var(--black);padding:60px 0 0;overflow:hidden}
@@ -174,11 +174,11 @@
   .rule .k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--blue);margin-bottom:12px}
   .rule h3{font-size:19px;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
   .rule p{font-size:14px;color:var(--gray)}
-  .rule-grid .reveal:nth-child(2){transition-delay:.08s}
-  .rule-grid .reveal:nth-child(3){transition-delay:.16s}
-  .rule-grid .reveal:nth-child(4){transition-delay:.24s}
-  .rule-grid .reveal:nth-child(5){transition-delay:.32s}
-  .rule-grid .reveal:nth-child(6){transition-delay:.4s}
+  .rule-grid .reveal:nth-child(2){transition-delay:.1s}
+  .rule-grid .reveal:nth-child(3){transition-delay:.2s}
+  .rule-grid .reveal:nth-child(4){transition-delay:.3s}
+  .rule-grid .reveal:nth-child(5){transition-delay:.4s}
+  .rule-grid .reveal:nth-child(6){transition-delay:.5s}
   @media(max-width:820px){.rule-grid{grid-template-columns:1fr}}
 
   /* ---------- process ---------- */
@@ -192,10 +192,10 @@
   .step .no span{display:block;color:var(--gray-soft);font-weight:400;margin-top:6px;font-size:11px}
   .step h3{font-size:21px;font-weight:700;letter-spacing:-.01em}
   .step p{font-size:14px;color:var(--gray);max-width:640px;margin-top:6px}
-  .tl .reveal:nth-child(2){transition-delay:.08s}
-  .tl .reveal:nth-child(3){transition-delay:.16s}
-  .tl .reveal:nth-child(4){transition-delay:.24s}
-  .tl .reveal:nth-child(5){transition-delay:.32s}
+  .tl .reveal:nth-child(2){transition-delay:.14s}
+  .tl .reveal:nth-child(3){transition-delay:.28s}
+  .tl .reveal:nth-child(4){transition-delay:.42s}
+  .tl .reveal:nth-child(5){transition-delay:.56s}
   @media(max-width:760px){.step{grid-template-columns:1fr;gap:8px}}
 
   /* ---------- industries ---------- */
@@ -209,9 +209,9 @@
   .ind h3{font-size:20px;font-weight:700;margin-bottom:8px}
   .ind p{font-size:14px;color:var(--gray);transition:color .45s ease}
   .ind:hover p{color:rgba(255,255,255,.85)}
-  .ind-grid .reveal:nth-child(2){transition-delay:.1s}
-  .ind-grid .reveal:nth-child(3){transition-delay:.2s}
-  .ind-grid .reveal:nth-child(4){transition-delay:.3s}
+  .ind-grid .reveal:nth-child(2){transition-delay:.15s}
+  .ind-grid .reveal:nth-child(3){transition-delay:.3s}
+  .ind-grid .reveal:nth-child(4){transition-delay:.45s}
   @media(max-width:760px){.ind-grid{grid-template-columns:1fr}}
 
   /* ---------- studio / founder ---------- */
@@ -234,7 +234,7 @@
   .f-quote blockquote em{font-style:normal;color:var(--pale)}
   .f-quote .src{position:relative;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--gray-dark);margin-top:22px}
   @media(max-width:820px){.studio-grid{grid-template-columns:1fr}}
-  .studio-grid .reveal:nth-child(2){transition-delay:.15s}
+  .studio-grid .reveal:nth-child(2){transition-delay:.2s}
 
   /* ---------- contact ---------- */
   .contact{background:#fff;text-align:center}
@@ -265,9 +265,12 @@
   .grow-black{background:var(--black)}
 
   /* reveal */
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .85s cubic-bezier(.22,.6,.2,1),transform .85s cubic-bezier(.22,.6,.2,1)}
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.16,.8,.24,1),transform 1s cubic-bezier(.16,.8,.24,1)}
   .reveal.visible{opacity:1;transform:none}
-  .reveal.out{opacity:0;transition-duration:.4s;transition-delay:0s!important}   // gentle exit when a block leaves the viewport
+  /* direction-aware exit: content drifts away the way you scrolled past it */
+  .reveal.out{opacity:0;transition-duration:.55s;transition-delay:0s!important}
+  .reveal.out-up{transform:translateY(-22px)}
+  .reveal.out-down{transform:translateY(22px)}
 
   @media(prefers-reduced-motion:reduce){
     .reveal{opacity:1;transform:none;transition:none}
@@ -414,7 +417,7 @@
     <h2 class="reveal">Any business with a busy inbox.</h2>
     <p class="lead reveal">Quotes, bookings, job replies, invoices, exceptions — the pattern is universal: emails in, checks, approval, documents out. The industry doesn't matter; the inbox does.</p>
     <div class="ind-grid">
-      <div class="ind reveal"><div class="k">ANY BUSINESS</div><h3>Every business drowning in email admin</h3><p>If your week runs on "reply-all + spreadsheet + someone's memory", that is exactly what these agents take over — retail, clinics, agencies, construction, hospitality, and anywhere else admin hides in email.</p></div>
+      <div class="ind reveal"><div class="k">ONE PATTERN · ANY INDUSTRY</div><h3>Every business that runs on email</h3><p>If your week runs on "reply-all + spreadsheet + someone's memory", that is exactly what these agents take over — retail, clinics, agencies, construction, hospitality, and anywhere else admin hides in email.</p></div>
       <div class="ind reveal"><div class="k">WORKED EXAMPLE</div><h3>Trades &amp; services</h3><p>Quotes, job scheduling replies, supplier orders and weekly billing — one of the many ways the universal pattern lands: emails in, checks, approval, documents out.</p></div>
       <div class="ind reveal"><div class="k">PRIVACY FLOOR</div><h3>Health &amp; aged-care admin</h3><p>Appointment coordination and document prep where personal data never leaves your own machine — local models handle sensitive text, cloud models handle the rest.</p></div>
       <div class="ind reveal"><div class="k">HOME GROUND</div><h3>Transport &amp; logistics</h3><p>Where we honed the pattern: weekly invoicing from driver emails, dispatch intake, exception chasing and paperwork for parcel subcontractors and trucking companies — built by someone who grew up around the road, and still lives on it.</p></div>
@@ -538,10 +541,13 @@
   // scroll reveal
   const io = new IntersectionObserver((es)=>{
     for(const e of es){
-      if(e.isIntersecting){ e.target.classList.add('visible'); e.target.classList.remove('out'); }
-      else if(!reduce && e.target.classList.contains('visible')) e.target.classList.add('out');
+      if(e.isIntersecting){ e.target.classList.add('visible'); e.target.classList.remove('out','out-up','out-down'); }
+      else if(!reduce && e.target.classList.contains('visible')){
+        e.target.classList.remove('out-up','out-down');
+        e.target.classList.add('out', e.boundingClientRect.top < 0 ? 'out-up' : 'out-down');
+      }
     }
-  },{threshold:.12,rootMargin:'0px 0px -30px 0px'});
+  },{threshold:.05,rootMargin:'0px 0px -20px 0px'});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
   // animated stat counters
@@ -598,7 +604,7 @@
   if(!reduce && matchMedia('(pointer:fine)').matches){
     let tx = 0, ty = 0, cx = 0, cy = 0, qRaf = null;
     const qEase = ()=>{
-      cx += (tx - cx) * .12; cy += (ty - cy) * .12;
+      cx += (tx - cx) * .09; cy += (ty - cy) * .09;
       quote.style.transform = `perspective(800px) rotateX(${(cy * -5).toFixed(3)}deg) rotateY(${(cx * 7).toFixed(3)}deg)`;
       if(Math.abs(tx - cx) > .001 || Math.abs(ty - cy) > .001) qRaf = requestAnimationFrame(qEase); else qRaf = null;
     };
@@ -616,7 +622,7 @@
       const glow = row.querySelector('.glow');
       let tx = 0, ty = 0, cx = 0, cy = 0, rRaf = null, seen = false;
       const ease = ()=>{
-        cx += (tx - cx) * .1; cy += (ty - cy) * .1;
+        cx += (tx - cx) * .08; cy += (ty - cy) * .08;
         glow.style.left = cx.toFixed(1) + 'px';
         glow.style.top = cy.toFixed(1) + 'px';
         if(Math.abs(tx - cx) > .5 || Math.abs(ty - cy) > .5) rRaf = requestAnimationFrame(ease); else rRaf = null;
