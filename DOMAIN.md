@@ -1,7 +1,9 @@
 # sukhlabs.ai — purchase & DNS guide
 
-The repo already contains a `CNAME` file pointing GitHub Pages at **sukhlabs.ai**.
-The moment DNS below is live, the domain serves the site automatically — no code change needed.
+The site currently serves at **https://sandhusukhdeep2.github.io/sukhlabs/**.
+The `CNAME` file is deliberately **not** in the repo yet: while a CNAME exists, GitHub
+redirects the default github.io URL to the custom domain, so adding it before DNS
+resolves would break the live link. Add it only after step 2 below is done (step 3).
 
 ## 1. Buy the domain (~AU$60–75/yr)
 
@@ -31,9 +33,11 @@ records (`A` pointing elsewhere, `AAAA`, catch-all `CNAME`), then add:
 
 (Propagation typically 5–30 min. Check: `dig +short sukhlabs.ai` should return the four IPs.)
 
-## 3. Enable HTTPS + final touches (after DNS resolves)
+## 3. Attach the domain + enable HTTPS (after DNS resolves)
 
 ```bash
+cd ~/Desktop/opencode/sukhlabs
+echo "sukhlabs.ai" > CNAME && git add CNAME && git commit -m "sukhlabs.ai" && git push
 gh api repos/sandhusukhdeep2/sukhlabs/pages -X PATCH -f https_enforced=true
 ```
 
