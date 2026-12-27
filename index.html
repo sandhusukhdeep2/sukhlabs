@@ -110,8 +110,8 @@
   @media(max-width:820px){
     header{padding-top:130px}
     .hero-wrap{min-height:0}
-    .hero-bottom{padding-bottom:60px}
-    .orb-big{width:150vw;bottom:-46vw;right:-25vw}
+    .hero-bottom{padding-bottom:110px}
+    .orb-big{width:min(150vw,520px);bottom:calc(90px - min(150vw,520px));right:calc(50% - min(75vw,260px))}
   }
 
   /* ---------- stats ---------- */
@@ -528,7 +528,12 @@
 
   // nav readability — frosted light bar once past the hero
   let navY = 0;
-  function measureNav(){ navY = document.querySelector('header').offsetHeight - 70; }
+  function measureNav(){
+    // flip to the frosted nav before the white hero orb can slide under the nav bar
+    const cap = innerWidth <= 820 ? 90
+      : Math.min(innerWidth * .52, 700) - Math.min(innerWidth * .16, 160);
+    navY = document.querySelector('header').offsetHeight - cap - 80;
+  }
   function navUpd(){ nav.classList.toggle('scrolled', scrollY > navY); }
   measureNav(); navUpd();
   let nRaf = null;
