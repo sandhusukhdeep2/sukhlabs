@@ -529,10 +529,9 @@
   // nav readability — frosted light bar once past the hero
   let navY = 0;
   function measureNav(){
-    // flip to the frosted nav before the white hero orb can slide under the nav bar
-    const cap = innerWidth <= 820 ? 90
-      : Math.min(innerWidth * .52, 700) - Math.min(innerWidth * .16, 160);
-    navY = document.querySelector('header').offsetHeight - cap - 80;
+    // frosted (ink-on-light) nav from the first scroll pixel: the hero carries white
+    // text and a white orb, so a transparent white nav would blend in mid-scroll
+    navY = 40;
   }
   function navUpd(){ nav.classList.toggle('scrolled', scrollY > navY); }
   measureNav(); navUpd();
