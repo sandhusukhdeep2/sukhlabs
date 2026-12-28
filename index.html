@@ -59,7 +59,8 @@
   nav.menuOn .menu-btn::after{background:#fff}
 
   /* full-screen menu overlay */
-  .menu{position:fixed;inset:0;z-index:110;background:var(--blue);display:flex;flex-direction:column;justify-content:center;padding:90px 28px 40px;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
+  .menu{position:fixed;inset:0;z-index:110;background:var(--blue);display:flex;flex-direction:column;justify-content:center;padding:90px 28px 40px;opacity:0;visibility:hidden;overflow-y:auto;transition:opacity .5s ease,visibility 0s linear .5s}
+  @media(max-height:600px){.menu{justify-content:flex-start}}
   .menu.open{opacity:1;visibility:visible;transition:opacity .5s ease,visibility 0s}
   .menu-links{list-style:none}
   .menu-links li{overflow:hidden}
@@ -326,9 +327,10 @@
   </div>
 </header>
 
+<main id="main">
 <div class="stats">
   <div class="wrap stats-inner">
-    <div class="stat reveal"><div class="num" data-count="5">5</div><div class="lbl">PRODUCTS SHIPPED BY THE FOUNDER</div></div>
+    <div class="stat reveal"><div class="num" data-count="5">5</div><div class="lbl">PRODUCTS BUILT · SHIPPED &amp; IN FLIGHT</div></div>
     <div class="stat reveal"><div class="num" data-count="5987">5,987</div><div class="lbl">TESTS ACROSS SHIPPED CODE</div></div>
     <div class="stat reveal"><div class="num" data-count="2400" data-suffix="+">2,400+</div><div class="lbl">COMMERCIAL SOFTWARE SALES</div></div>
     <div class="stat reveal"><div class="num" data-count="0">0</div><div class="lbl">BLIND SENDS — EVERYTHING NEEDS YOUR YES</div></div>
@@ -344,31 +346,31 @@
     <div class="srv-list">
       <div class="srv-row reveal">
         <i class="glow" aria-hidden="true"></i>
-        <div class="srv-top"><h3>Invoicing &amp; back-office agent</h3><span class="badge">FLAGSHIP</span><span class="go">Talk about it →</span></div>
+        <div class="srv-top"><h3>Invoicing &amp; back-office agent</h3><span class="badge">FLAGSHIP</span><a class="go" href="#contact">Talk about it →</a></div>
         <p>Drivers and clients email in; the agent reads, validates numbers against your own rates and rules, asks a named human to approve — then produces invoices, pay documents and a weekly record you can replay.</p>
         <div class="tags"><span class="tag">Email intake</span><span class="tag">Money checks</span><span class="tag">Approval gate</span><span class="tag">PDF documents</span><span class="tag">SQLite/Postgres</span></div>
       </div>
       <div class="srv-row reveal">
         <i class="glow" aria-hidden="true"></i>
-        <div class="srv-top"><h3>Dispatch &amp; exceptions agent</h3><span class="badge">LOGISTICS</span><span class="go">Talk about it →</span></div>
+        <div class="srv-top"><h3>Dispatch &amp; exceptions agent</h3><span class="badge">LOGISTICS</span><a class="go" href="#contact">Talk about it →</a></div>
         <p>Job emails sorted and tracked; late pickups, breakdowns and no-shows caught and escalated with drafts ready for your approval. Your allocator stops playing email Tetris.</p>
         <div class="tags"><span class="tag">Intake</span><span class="tag">Exceptions</span><span class="tag">Follow-ups</span><span class="tag">SMS/email drafts</span></div>
       </div>
       <div class="srv-row reveal">
         <i class="glow" aria-hidden="true"></i>
-        <div class="srv-top"><h3>Documents &amp; knowledge agent</h3><span class="badge">RAG</span><span class="go">Talk about it →</span></div>
+        <div class="srv-top"><h3>Documents &amp; knowledge agent</h3><span class="badge">RAG</span><a class="go" href="#contact">Talk about it →</a></div>
         <p>Reads dockets, delivery papers and your own policy documents — answers questions and fills forms from your knowledge base, citing the page it learned it from. Regulator documents stay yours, versioned.</p>
         <div class="tags"><span class="tag">Document reading</span><span class="tag">RAG + memory</span><span class="tag">Citations</span></div>
       </div>
       <div class="srv-row reveal">
         <i class="glow" aria-hidden="true"></i>
-        <div class="srv-top"><h3>Automation infrastructure</h3><span class="badge">SHIPPING</span><span class="go">Talk about it →</span></div>
+        <div class="srv-top"><h3>Automation infrastructure</h3><span class="badge">SHIPPING</span><a class="go" href="#contact">Talk about it →</a></div>
         <p>From script to service: queues and workers, migrations, containers, logging, cost caps, cloud deployment — and glue into the tools you already run (email, spreadsheets, n8n, TMS exports).</p>
         <div class="tags"><span class="tag">Docker</span><span class="tag">Queues</span><span class="tag">Postgres</span><span class="tag">CI</span><span class="tag">AWS/Azure</span><span class="tag">n8n</span></div>
       </div>
       <div class="srv-row reveal">
         <i class="glow" aria-hidden="true"></i>
-        <div class="srv-top"><h3>Agent governance retrofit</h3><span class="badge">TRUST</span><span class="go">Talk about it →</span></div>
+        <div class="srv-top"><h3>Agent governance retrofit</h3><span class="badge">TRUST</span><a class="go" href="#contact">Talk about it →</a></div>
         <p>Already using AI? We add the missing layers: approval gates, replayable audit ledgers, privacy floors that keep credential-bearing data local, and eval suites so upgrades don't silently break things.</p>
         <div class="tags"><span class="tag">MCP</span><span class="tag">Audit ledgers</span><span class="tag">Local models</span><span class="tag">Evals</span></div>
       </div>
@@ -463,6 +465,8 @@
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="wrap">
     <div class="foot-cols">
@@ -506,12 +510,20 @@
   const menu = document.getElementById('menu');
   const menuBtn = document.getElementById('menuBtn');
   const nav = document.querySelector('nav');
+  const background = [
+    document.querySelector('.skip'),
+    document.querySelector('.brand'),
+    document.querySelector('header'),
+    document.querySelector('main'),
+    document.querySelector('footer')
+  ].filter(Boolean);
   let menuTimer = null;
   function setMenu(open){
     const was = menu.classList.contains('open');
+    if(open === was) return;
     clearTimeout(menuTimer);
     if(open){ menu.classList.remove('closing'); menu.classList.add('open'); }
-    else if(was){
+    else {
       menu.classList.remove('open');
       menu.classList.add('closing');          // links slide down before the curtain fades
       menuTimer = setTimeout(()=>menu.classList.remove('closing'), 750);
@@ -521,10 +533,21 @@
     menuBtn.textContent = open ? 'Close' : 'Menu';
     document.body.classList.toggle('lock', open);
     nav.classList.toggle('menuOn', open);
+    background.forEach(el=>{ el.inert = open; });
+    if(open) menu.querySelector('a').focus();
+    else menuBtn.focus();
   }
   menuBtn.addEventListener('click', ()=>setMenu(!menu.classList.contains('open')));
   menu.addEventListener('click', (ev)=>{ if(ev.target.closest('a')) setMenu(false); });
-  addEventListener('keydown', (ev)=>{ if(ev.key === 'Escape') setMenu(false); });
+  addEventListener('keydown', (ev)=>{
+    if(ev.key === 'Escape'){ setMenu(false); return; }
+    if(ev.key === 'Tab' && menu.classList.contains('open')){
+      const links = [...menu.querySelectorAll('a')];
+      const last = links[links.length - 1];
+      if(!ev.shiftKey && document.activeElement === last){ ev.preventDefault(); menuBtn.focus(); }
+      else if(ev.shiftKey && document.activeElement === menuBtn){ ev.preventDefault(); last.focus(); }
+    }
+  });
 
   // nav readability — frosted light bar once past the hero
   let navY = 0;
