@@ -1,6 +1,6 @@
 # SukhLabs — agency site
 
-AI agent automation studio: invoicing, dispatch and paperwork agents for businesses. Approval gates, audit ledgers, eval-gated shipping. Wagga Wagga (NSW) · Australia-wide.
+AI agent automation studio: invoicing, dispatch and paperwork agents for businesses. Approval gates, audit ledgers, eval-gated shipping. Sydney, NSW · delivered remotely Australia-wide.
 
 **Live:** https://sandhusukhdeep2.github.io/sukhlabs/ · **Domain (planned):** sukhlabs.ai
 

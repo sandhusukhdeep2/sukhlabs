@@ -1,0 +1,65 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 7 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Oblique >>
+endobj
+7 0 obj
+<< /Length 2327 >>
+stream
+BT /F1 11 Tf 1 0 0 1 56 779.0 Tm (SUKHLABS) Tj ET
+BT /F1 22 Tf 1 0 0 1 56 747.0 Tm (5-POINT AI SAFETY CHECKLIST) Tj ET
+BT /F2 12 Tf 1 0 0 1 56 727.0 Tm (For Australian transport, logistics, trades and admin-heavy SMEs) Tj ET
+BT /F2 11 Tf 1 0 0 1 56 702.0 Tm (Score every AI automation proposal against these five points before you sign.) Tj ET
+BT /F2 11 Tf 1 0 0 1 56 689.0 Tm (Ask the vendor to show, not tell.) Tj ET
+BT /F1 14 Tf 1 0 0 1 56 653.0 Tm (1. DETERMINISTIC CODE CHAIRS EVERY RUN) Tj ET
+BT /F2 11 Tf 1 0 0 1 56 638.0 Tm (AI drafts steps; tested deterministic code decides what actually executes.) Tj ET
+BT /F3 11 Tf 1 0 0 1 56 623.0 Tm (Ask: what stops the model from skipping a validation step on its own?) Tj ET
+BT /F1 14 Tf 1 0 0 1 56 587.0 Tm (2. HUMAN APPROVAL GATES ON CONSEQUENTIAL ACTIONS) Tj ET
+BT /F2 11 Tf 1 0 0 1 56 572.0 Tm (Anything touching money, customers or credentials waits for a human approval.) Tj ET
+BT /F3 11 Tf 1 0 0 1 56 557.0 Tm (Ask: which actions need approval, and where is that gate visible to you?) Tj ET
+BT /F1 14 Tf 1 0 0 1 56 521.0 Tm (3. REPLAYABLE AUDIT TRAIL) Tj ET
+BT /F2 11 Tf 1 0 0 1 56 506.0 Tm (Every run logs inputs, decisions and outputs so it can be replayed later.) Tj ET
+BT /F3 11 Tf 1 0 0 1 56 491.0 Tm (Ask: show me last week's run replayed step by step, after the fact.) Tj ET
+BT /F1 14 Tf 1 0 0 1 56 455.0 Tm (4. YOU OWN THE CODE, CREDENTIALS AND API KEYS) Tj ET
+BT /F2 11 Tf 1 0 0 1 56 440.0 Tm (Accounts and keys stay in your name; code and runbook hand over at the end.) Tj ET
+BT /F3 11 Tf 1 0 0 1 56 425.0 Tm (Ask: what happens to the automation if the builder walks away tomorrow?) Tj ET
+BT /F1 14 Tf 1 0 0 1 56 389.0 Tm (5. DATA RESIDENCY AND PRIVATE MODEL OPTIONS) Tj ET
+BT /F2 11 Tf 1 0 0 1 56 374.0 Tm (Sensitive dockets and personal data stay in-country or in-house, mapped to) Tj ET
+BT /F2 11 Tf 1 0 0 1 56 361.0 Tm (APPs.) Tj ET
+BT /F3 11 Tf 1 0 0 1 56 346.0 Tm (Ask: where is my data processed, stored, and by which model exactly?) Tj ET
+BT /F2 11 Tf 1 0 0 1 56 293.0 Tm (SukhLabs - Sydney NSW - delivered remotely Australia-wide) Tj ET
+BT /F2 11 Tf 1 0 0 1 56 280.0 Tm (sandhusukhdeep2@gmail.com) Tj ET
+BT /F2 11 Tf 1 0 0 1 56 267.0 Tm (\(C\) 2026 SukhLabs - free to print and share with your team.) Tj ET
+0.6 0.6 0.6 RG 1 w 56 329.0 m 539 329.0 l S
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000267 00000 n 
+0000000340 00000 n 
+0000000408 00000 n 
+0000000484 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+2863
+%%EOF
