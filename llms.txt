@@ -1,6 +1,6 @@
 # SukhLabs
 
-SukhLabs is an AI Agent & Automation Studio based in Sydney, NSW, delivering remotely Australia-wide to transport, logistics, trades and admin-heavy SMEs, including businesses in Sydney and Melbourne.
+SukhLabs is an AI Agent & Automation Studio based in Sydney, NSW, serving transport, logistics, trades and admin-heavy SMEs.
 
 ## Services
 Public price: the fixed-fee audit only. Pilot and care quotes are delivered with the blueprint — fixed in writing before work starts.
