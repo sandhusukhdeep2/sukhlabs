@@ -4,7 +4,9 @@ AI agent automation studio: invoicing, dispatch and paperwork agents for busines
 
 **Live:** https://sandhusukhdeep2.github.io/sukhlabs/ · **Domain (planned):** sukhlabs.ai
 
-Single `index.html` built by hand — no frameworks, no build step, no trackers. Same design engine as [the founder's portfolio](https://sandhusukhdeep2.github.io/portfolio/): scroll-reveal, scroll-grown orbs, menu overlay, spotlight rows, 3D tilt, scroll-aware nav states, `prefers-reduced-motion` support.
+Single `index.html` built by hand — no frameworks, no build step, no trackers. Same design engine as [the founder's portfolio](https://sandhusukhdeep2.github.io/portfolio/): scroll-reveal, scroll-grown orbs, menu overlay, spotlight rows, 3D tilt, scroll-aware nav states, `prefers-reduced-motion` support. Supporting files: `privacy.html`, `ai-safety-checklist.pdf`, `llms.txt`, `sitemap.xml`.
+
+Visual identity includes four self-authored SVG textures (no stock assets): `theme-grid.svg` (blueprint grid on blue sections — the audit motif), `theme-grid-dark.svg` (same grid in pale-blue on black sections), `theme-dots.svg` (docket dot-matrix on light sections), `theme-routes.svg` (dashed freight-route lines behind the footer).
 
 ## Deploy
 
