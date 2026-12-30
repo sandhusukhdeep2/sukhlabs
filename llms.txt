@@ -4,7 +4,7 @@ SukhLabs is an AI Agent & Automation Studio based in Sydney, NSW, delivering rem
 
 ## Services
 Public price: the fixed-fee audit only. Pilot and care quotes are delivered with the blueprint — fixed in writing before work starts.
-- Workflow Audit & Blueprint: 1–2 weeks, AUD 2,500 fixed, credited toward the pilot.
+- Workflow Audit & Blueprint: 1–2 weeks, from AUD 2,500 fixed — sized by company scale (teams, workflows, systems) — credited toward the pilot.
 - Fixed-Price Shadow Pilot: 3–4 weeks, fixed quote delivered with the blueprint, zero blind sends.
 - Handover & Optional Monthly Care: client-owned code, credentials, runbook and API keys; optional care quoted at handover, no lock-in.
 - Integrations: Xero, MYOB, Microsoft 365, Google Workspace, Gmail, PDFs/dockets, n8n, Python, Docker, SQLite/Postgres.
